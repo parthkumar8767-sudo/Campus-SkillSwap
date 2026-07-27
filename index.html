@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="skillSwapApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus SkillSwap</title>
+
+    <!-- AngularJS CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* ==============================
+           NAVBAR
+        ============================== */
+
+        .navbar {
+            background: #4338ca;
+            color: white;
+            min-height: 70px;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            border: none;
+            background: transparent;
+            color: white;
+            padding: 9px 13px;
+            border-radius: 7px;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        /* ==============================
+           COMMON
+        ============================== */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 25px auto;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: #6b7280;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .primary-btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 7px;
+        }
+
+        .primary-btn:hover {
+            background: #3730a3;
+        }
+
+        .success-btn {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 7px;
+        }
+
+        .danger-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 7px;
+        }
+
+        .secondary-btn {
+            background: #e5e7eb;
+            color: #111827;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 7px;
+        }
+
+        /* ==============================
+           HERO
+        ============================== */
+
+        .hero {
+            background: linear-gradient(135deg, #4338ca, #7c3aed);
+            color: white;
+            border-radius: 18px;
+            padding: 50px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            max-width: 700px;
+            line-height: 1.7;
+        }
+
+        .hero button {
+            margin-top: 20px;
+            background: white;
+            color: #4338ca;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        /* ==============================
+           STATISTICS
+        ============================== */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 13px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .stat-card h2 {
+            color: #4338ca;
+            font-size: 30px;
+        }
+
+        .stat-card p {
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        /* ==============================
+           STUDENTS
+        ============================== */
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .student-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 13px;
+            padding: 20px;
+            transition: 0.25s;
+            position: relative;
+        }
+
+        .student-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #4f46e5;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .student-card h3 {
+            margin-bottom: 5px;
+        }
+
+        .muted {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .label {
+            margin-top: 13px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .skill {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 5px 9px;
+            border-radius: 20px;
+            margin: 3px;
+            font-size: 12px;
+        }
+
+        .want {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .source {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            font-size: 11px;
+            padding: 4px 7px;
+            border-radius: 10px;
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .card-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        /* ==============================
+           SEARCH
+        ============================== */
+
+        .search-area {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 11px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #4f46e5;
+        }
+
+        /* ==============================
+           ADD STUDENT
+        ============================== */
+
+        .add-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 25px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #312e81, #6d28d9);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .info-box h2 {
+            margin-bottom: 15px;
+        }
+
+        .info-box p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .info-box ul {
+            padding-left: 20px;
+            line-height: 2;
+        }
+
+        .form-box {
+            border: 1px solid #e5e7eb;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .error {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* ==============================
+           REQUESTS
+        ============================== */
+
+        .request {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .request:last-child {
+            border-bottom: none;
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 7px;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .accepted {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .completed {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* ==============================
+           LEADERBOARD
+        ============================== */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #f9fafb;
+        }
+
+        /* ==============================
+           API
+        ============================== */
+
+        .api-box {
+            background: #eef2ff;
+            border-left: 5px solid #4f46e5;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .api-box h3 {
+            color: #3730a3;
+            margin-bottom: 7px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #4f46e5;
+            font-weight: bold;
+        }
+
+        /* ==============================
+           NOTIFICATION
+        ============================== */
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #111827;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 8px;
+            z-index: 500;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .empty {
+            padding: 30px;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #6b7280;
+        }
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+
+        @media(max-width: 900px) {
+
+            .student-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .add-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+
+            .navbar {
+                flex-direction: column;
+            }
+
+            .student-grid,
+            .stats,
+            .search-area {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 30px 22px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .request {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+    </style>
+</head>
+
+<body ng-controller="MainController">
+
+<!-- ==============================
+     NAVIGATION
+================================ -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        🎓 Campus SkillSwap
+    </div>
+
+    <div class="nav-links">
+
+        <button
+            class="nav-btn"
+            ng-class="{active: page === 'home'}"
+            ng-click="setPage('home')">
+            Home
+        </button>
+
+        <button
+            class="nav-btn"
+            ng-class="{active: page === 'students'}"
+            ng-click="setPage('students')">
+            Students
+        </button>
+
+        <button
+            class="nav-btn"
+            ng-class="{active: page === 'add'}"
+            ng-click="setPage('add')">
+            + Add Student
+        </button>
+
+        <button
+            class="nav-btn"
+            ng-class="{active: page === 'requests'}"
+            ng-click="setPage('requests')">
+            Requests
+        </button>
+
+        <button
+            class="nav-btn"
+            ng-class="{active: page === 'leaderboard'}"
+            ng-click="setPage('leaderboard')">
+            Leaderboard
+        </button>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+<!-- ==============================
+     HOME PAGE
+================================ -->
+
+<div ng-show="page === 'home'">
+
+    <section class="hero">
+
+        <h1>Learn Together. Grow Together.</h1>
+
+        <p>
+            Campus SkillSwap is a peer-to-peer learning platform
+            where students can teach skills they know and learn
+            new skills from other students.
+        </p>
+
+        <button ng-click="setPage('students')">
+            Find Students
+        </button>
+
+    </section>
+
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2>{{allStudents.length}}</h2>
+            <p>Total Students</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{localStudents.length}}</h2>
+            <p>Campus Students</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{requests.length}}</h2>
+            <p>Swap Requests</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{completedSessions}}</h2>
+            <p>Completed Sessions</p>
+        </div>
+
+    </div>
+
+
+    <section class="section">
+
+        <h2 class="section-title">
+            How SkillSwap Works
+        </h2>
+
+        <p class="section-description">
+            Students can find someone with the skill they want,
+            send a request, complete a learning session and earn points.
+        </p>
+
+        <div class="student-grid">
+
+            <div class="student-card">
+                <div class="avatar">1</div>
+                <h3>Add Profile</h3>
+                <p class="muted">
+                    Add your course, skills and learning interests.
+                </p>
+            </div>
+
+            <div class="student-card">
+                <div class="avatar">2</div>
+                <h3>Find Skills</h3>
+                <p class="muted">
+                    Search students according to the skills you need.
+                </p>
+            </div>
+
+            <div class="student-card">
+                <div class="avatar">3</div>
+                <h3>Swap & Learn</h3>
+                <p class="muted">
+                    Send requests and earn points after sessions.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <h2 class="section-title">
+            Featured Students
+        </h2>
+
+        <div class="student-grid">
+
+            <div
+                class="student-card"
+                ng-repeat="student in allStudents | limitTo:3">
+
+                <span class="source">
+                    {{student.source}}
+                </span>
+
+                <div class="avatar">
+                    {{student.name.charAt(0)}}
+                </div>
+
+                <h3>{{student.name}}</h3>
+
+                <p class="muted">
+                    {{student.course}}
+                </p>
+
+                <p class="label">
+                    Can Teach
+                </p>
+
+                <span
+                    class="skill"
+                    ng-repeat="skill in student.skills">
+                    {{skill}}
+                </span>
+
+                <p class="label">
+                    Wants to Learn
+                </p>
+
+                <span
+                    class="skill want"
+                    ng-repeat="want in student.wants">
+                    {{want}}
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ==============================
+     STUDENTS PAGE
+================================ -->
+
+<div ng-show="page === 'students'">
+
+    <section class="section">
+
+        <h2 class="section-title">
+            Student Skill Directory
+        </h2>
+
+        <p class="section-description">
+            Search campus students and demo students loaded
+            through a free REST API.
+        </p>
+
+
+        <div class="api-box">
+
+            <h3>🌐 API Integration</h3>
+
+            <p>
+                Demo users on this page are fetched using
+                AngularJS $http from DummyJSON.
+            </p>
+
+        </div>
+
+
+        <div ng-if="apiLoading" class="loading">
+            Loading students from API...
+        </div>
+
+
+        <div class="search-area">
+
+            <input
+                type="text"
+                ng-model="searchText"
+                placeholder="Search name, course or skill">
+
+            <select ng-model="sourceFilter">
+
+                <option value="">
+                    All Students
+                </option>
+
+                <option value="Campus">
+                    Campus Added
+                </option>
+
+                <option value="API">
+                    API Students
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="student-grid">
+
+            <div
+                class="student-card"
+                ng-repeat="student in allStudents
+                | filter:searchStudent
+                | filter:{source:sourceFilter}">
+
+                <span class="source">
+                    {{student.source}}
+                </span>
+
+                <div class="avatar">
+                    {{student.name.charAt(0)}}
+                </div>
+
+                <h3>{{student.name}}</h3>
+
+                <p class="muted">
+                    {{student.course}}
+                </p>
+
+                <p class="label">
+                    Can Teach
+                </p>
+
+                <span
+                    class="skill"
+                    ng-repeat="skill in student.skills">
+                    {{skill}}
+                </span>
+
+                <p class="label">
+                    Wants to Learn
+                </p>
+
+                <span
+                    class="skill want"
+                    ng-repeat="want in student.wants">
+                    {{want}}
+                </span>
+
+                <p class="label">
+                    ⭐ {{student.points}} points
+                </p>
+
+
+                <div class="card-actions">
+
+                    <button
+                        class="primary-btn"
+                        ng-click="sendRequest(student)">
+                        Send Request
+                    </button>
+
+                    <button
+                        ng-if="student.source === 'Campus'"
+                        class="danger-btn"
+                        ng-click="deleteStudent(student)">
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div
+            class="empty"
+            ng-if="filteredCount() === 0 && !apiLoading">
+            No matching students found.
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ==============================
+     ADD STUDENT PAGE
+================================ -->
+
+<div ng-show="page === 'add'">
+
+    <section class="section">
+
+        <h2 class="section-title">
+            Add Campus Student
+        </h2>
+
+        <p class="section-description">
+            Students can create their own SkillSwap profile here.
+        </p>
+
+
+        <div class="add-wrapper">
+
+            <div class="info-box">
+
+                <h2>Join Campus SkillSwap 🚀</h2>
+
+                <p>
+                    Add your profile and connect with students
+                    who can help you learn new skills.
+                </p>
+
+                <ul>
+                    <li>Create a student profile</li>
+                    <li>Add the skill you can teach</li>
+                    <li>Add the skill you want to learn</li>
+                    <li>Find students</li>
+                    <li>Send SkillSwap requests</li>
+                    <li>Earn learning points</li>
+                </ul>
+
+            </div>
+
+
+            <form
+                class="form-box"
+                name="studentForm"
+                ng-submit="addStudent(studentForm)"
+                novalidate>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Student Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        ng-model="newStudent.name"
+                        placeholder="Enter full name"
+                        required>
+
+                    <p
+                        class="error"
+                        ng-show="studentForm.name.$touched &&
+                        studentForm.name.$invalid">
+                        Student name is required.
+                    </p>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Course *
+                    </label>
+
+                    <select
+                        name="course"
+                        ng-model="newStudent.course"
+                        required>
+
+                        <option value="">
+                            Select course
+                        </option>
+
+                        <option>B.Tech CSE</option>
+                        <option>BCA</option>
+                        <option>BBA</option>
+                        <option>B.Tech AI/ML</option>
+                        <option>Design</option>
+                        <option>MCA</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Skill You Can Teach *
+                    </label>
+
+                    <input
+                        type="text"
+                        name="teach"
+                        ng-model="newStudent.teach"
+                        placeholder="Example: Java"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Skill You Want to Learn *
+                    </label>
+
+                    <input
+                        type="text"
+                        name="learn"
+                        ng-model="newStudent.learn"
+                        placeholder="Example: UI Design"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        About You
+                    </label>
+
+                    <textarea
+                        ng-model="newStudent.about"
+                        placeholder="Write something about yourself">
+                    </textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+                    Add Student
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ==============================
+     REQUEST PAGE
+================================ -->
+
+<div ng-show="page === 'requests'">
+
+    <section class="section">
+
+        <h2 class="section-title">
+            SkillSwap Requests
+        </h2>
+
+        <p class="section-description">
+            Manage student learning requests.
+        </p>
+
+
+        <div
+            class="empty"
+            ng-if="requests.length === 0">
+
+            No SkillSwap requests yet.
+
+        </div>
+
+
+        <div
+            class="request"
+            ng-repeat="request in requests">
+
+            <div>
+
+                <h3>
+                    {{request.student.name}}
+                </h3>
+
+                <p class="muted">
+                    {{request.student.course}}
+                </p>
+
+                <p>
+                    Wants to exchange skills with you.
+                </p>
+
+                <span
+                    class="status"
+                    ng-class="request.status">
+
+                    {{request.status | uppercase}}
+
+                </span>
+
+            </div>
+
+
+            <div class="request-actions">
+
+                <button
+                    class="success-btn"
+                    ng-if="request.status === 'pending'"
+                    ng-click="acceptRequest(request)">
+                    Accept
+                </button>
+
+                <button
+                    class="danger-btn"
+                    ng-if="request.status === 'pending'"
+                    ng-click="rejectRequest(request)">
+                    Reject
+                </button>
+
+                <button
+                    class="primary-btn"
+                    ng-if="request.status === 'accepted'"
+                    ng-click="completeRequest(request)">
+                    Complete Session
+                </button>
+
+                <button
+                    class="secondary-btn"
+                    ng-click="removeRequest($index)">
+                    Remove
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ==============================
+     LEADERBOARD PAGE
+================================ -->
+
+<div ng-show="page === 'leaderboard'">
+
+    <section class="section">
+
+        <h2 class="section-title">
+            🏆 SkillSwap Leaderboard
+        </h2>
+
+        <p class="section-description">
+            Students are ranked according to their learning points.
+        </p>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Rank</th>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Source</th>
+                    <th>Points</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr
+                    ng-repeat="student in
+                    allStudents | orderBy:'-points'">
+
+                    <td>
+                        #{{$index + 1}}
+                    </td>
+
+                    <td>
+                        {{student.name}}
+                    </td>
+
+                    <td>
+                        {{student.course}}
+                    </td>
+
+                    <td>
+                        {{student.source}}
+                    </td>
+
+                    <td>
+                        ⭐ {{student.points}}
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</div>
+
+</div>
+
+
+<!-- ==============================
+     NOTIFICATION
+================================ -->
+
+<div
+    class="notification"
+    ng-show="notification">
+
+    {{notification}}
+
+</div>
+
+
+<footer>
+
+    Campus SkillSwap • AngularJS Student Project
+
+</footer>
+
+
+<script>
+
+    /* ==========================================
+       CREATE ANGULARJS APPLICATION
+    ========================================== */
+
+    var app = angular.module(
+        "skillSwapApp",
+        []
+    );
+
+
+    /* ==========================================
+       MAIN CONTROLLER
+    ========================================== */
+
+    app.controller(
+        "MainController",
+        function($scope, $http, $timeout) {
+
+
+            /* ==================================
+               BASIC VARIABLES
+            ================================== */
+
+            $scope.page = "home";
+
+            $scope.apiLoading = false;
+
+            $scope.notification = "";
+
+            $scope.completedSessions = 0;
+
+            $scope.requests = [];
+
+            $scope.apiStudents = [];
+
+            $scope.localStudents = [];
+
+
+            /* ==================================
+               NEW STUDENT OBJECT
+            ================================== */
+
+            $scope.newStudent = {
+
+                name: "",
+
+                course: "",
+
+                teach: "",
+
+                learn: "",
+
+                about: ""
+
+            };
+
+
+            /* ==================================
+               CHANGE PAGE
+            ================================== */
+
+            $scope.setPage = function(page) {
+
+                $scope.page = page;
+
+            };
+
+
+            /* ==================================
+               SHOW NOTIFICATION
+            ================================== */
+
+            $scope.showNotification =
+                function(message) {
+
+                    $scope.notification = message;
+
+                    $timeout(
+                        function() {
+
+                            $scope.notification = "";
+
+                        },
+                        2500
+                    );
+
+                };
+
+
+            /* ==================================
+               LOAD LOCAL STUDENTS
+            ================================== */
+
+            function loadLocalStudents() {
+
+                var saved =
+                    localStorage.getItem(
+                        "campusSkillSwapStudents"
+                    );
+
+
+                if (saved) {
+
+                    try {
+
+                        $scope.localStudents =
+                            JSON.parse(saved);
+
+                    }
+
+                    catch (error) {
+
+                        $scope.localStudents = [];
+
+                    }
+
+                }
+
+            }
+
+
+            /* ==================================
+               SAVE LOCAL STUDENTS
+            ================================== */
+
+            function saveLocalStudents() {
+
+                localStorage.setItem(
+                    "campusSkillSwapStudents",
+                    JSON.stringify(
+                        $scope.localStudents
+                    )
+                );
+
+            }
+
+
+            /* ==================================
+               LOAD REQUESTS
+            ================================== */
+
+            function loadRequests() {
+
+                var saved =
+                    localStorage.getItem(
+                        "campusSkillSwapRequests"
+                    );
+
+
+                if (saved) {
+
+                    try {
+
+                        $scope.requests =
+                            JSON.parse(saved);
+
+                    }
+
+                    catch (error) {
+
+                        $scope.requests = [];
+
+                    }
+
+                }
+
+
+                var completed =
+                    localStorage.getItem(
+                        "campusCompletedSessions"
+                    );
+
+
+                if (completed) {
+
+                    $scope.completedSessions =
+                        Number(completed);
+
+                }
+
+            }
+
+
+            /* ==================================
+               SAVE REQUESTS
+            ================================== */
+
+            function saveRequests() {
+
+                localStorage.setItem(
+                    "campusSkillSwapRequests",
+                    JSON.stringify(
+                        $scope.requests
+                    )
+                );
+
+
+                localStorage.setItem(
+                    "campusCompletedSessions",
+                    $scope.completedSessions
+                );
+
+            }
+
+
+            /* ==================================
+               COMBINE STUDENTS
+            ================================== */
+
+            function combineStudents() {
+
+                $scope.allStudents =
+                    $scope.localStudents.concat(
+                        $scope.apiStudents
+                    );
+
+            }
+
+
+            /* ==================================
+               ADD STUDENT
+            ================================== */
+
+            $scope.addStudent =
+                function(form) {
+
+                    if (form.$invalid) {
+
+                        angular.forEach(
+                            form.$error.required,
+                            function(field) {
+
+                                field.$setTouched();
+
+                            }
+                        );
+
+                        $scope.showNotification(
+                            "Please fill all required fields."
+                        );
+
+                        return;
+
+                    }
+
+
+                    var student = {
+
+                        id: Date.now(),
+
+                        name:
+                            $scope.newStudent.name,
+
+                        course:
+                            $scope.newStudent.course,
+
+                        skills: [
+                            $scope.newStudent.teach
+                        ],
+
+                        wants: [
+                            $scope.newStudent.learn
+                        ],
+
+                        about:
+                            $scope.newStudent.about,
+
+                        points: 0,
+
+                        source: "Campus"
+
+                    };
+
+
+                    $scope.localStudents.push(
+                        student
+                    );
+
+
+                    saveLocalStudents();
+
+                    combineStudents();
+
+
+                    $scope.newStudent = {
+
+                        name: "",
+
+                        course: "",
+
+                        teach: "",
+
+                        learn: "",
+
+                        about: ""
+
+                    };
+
+
+                    form.$setPristine();
+
+                    form.$setUntouched();
+
+
+                    $scope.showNotification(
+                        "Student added successfully!"
+                    );
+
+
+                    $scope.page = "students";
+
+                };
+
+
+            /* ==================================
+               DELETE STUDENT
+            ================================== */
+
+            $scope.deleteStudent =
+                function(student) {
+
+                    var index =
+                        $scope.localStudents
+                            .findIndex(
+                                function(item) {
+
+                                    return (
+                                        item.id ===
+                                        student.id
+                                    );
+
+                                }
+                            );
+
+
+                    if (index !== -1) {
+
+                        $scope.localStudents.splice(
+                            index,
+                            1
+                        );
+
+                        saveLocalStudents();
+
+                        combineStudents();
+
+                        $scope.showNotification(
+                            "Student removed."
+                        );
+
+                    }
+
+                };
+
+
+            /* ==================================
+               API CALL
+            ================================== */
+
+            function loadApiStudents() {
+
+                $scope.apiLoading = true;
+
+
+                $http.get(
+                    "https://dummyjson.com/users?limit=6"
+                )
+                .then(
+                    function(response) {
+
+                        var users =
+                            response.data.users;
+
+
+                        $scope.apiStudents =
+                            users.map(
+                                function(user, index) {
+
+
+                                    var skillList = [
+
+                                        ["JavaScript", "HTML"],
+
+                                        ["Python", "AI"],
+
+                                        ["Figma", "UI Design"],
+
+                                        ["Java", "DSA"],
+
+                                        ["Photography", "Editing"],
+
+                                        ["Public Speaking", "Marketing"]
+
+                                    ];
+
+
+                                    var wantList = [
+
+                                        ["Python"],
+
+                                        ["Web Development"],
+
+                                        ["JavaScript"],
+
+                                        ["UI Design"],
+
+                                        ["Java"],
+
+                                        ["Graphic Design"]
+
+                                    ];
+
+
+                                    var courses = [
+
+                                        "B.Tech CSE",
+
+                                        "B.Tech AI/ML",
+
+                                        "Design",
+
+                                        "BCA",
+
+                                        "BBA",
+
+                                        "MCA"
+
+                                    ];
+
+
+                                    return {
+
+                                        id:
+                                            "api-" +
+                                            user.id,
+
+                                        name:
+                                            user.firstName +
+                                            " " +
+                                            user.lastName,
+
+                                        course:
+                                            courses[
+                                                index %
+                                                courses.length
+                                            ],
+
+                                        skills:
+                                            skillList[
+                                                index %
+                                                skillList.length
+                                            ],
+
+                                        wants:
+                                            wantList[
+                                                index %
+                                                wantList.length
+                                            ],
+
+                                        points:
+                                            100 +
+                                            (index * 25),
+
+                                        source:
+                                            "API"
+
+                                    };
+
+                                }
+                            );
+
+
+                        combineStudents();
+
+                        $scope.apiLoading = false;
+
+                    },
+
+                    function(error) {
+
+                        console.log(
+                            "API Error:",
+                            error
+                        );
+
+
+                        $scope.apiLoading = false;
+
+
+                        $scope.showNotification(
+                            "API students could not be loaded."
+                        );
+
+                    }
+                );
+
+            }
+
+
+            /* ==================================
+               SEARCH STUDENTS
+            ================================== */
+
+            $scope.searchStudent =
+                function(student) {
+
+                    if (!$scope.searchText) {
+
+                        return true;
+
+                    }
+
+
+                    var search =
+                        $scope.searchText
+                            .toLowerCase();
+
+
+                    var name =
+                        student.name
+                            .toLowerCase();
+
+
+                    var course =
+                        student.course
+                            .toLowerCase();
+
+
+                    var skills =
+                        student.skills
+                            .join(" ")
+                            .toLowerCase();
+
+
+                    var wants =
+                        student.wants
+                            .join(" ")
+                            .toLowerCase();
+
+
+                    return (
+
+                        name.includes(search) ||
+
+                        course.includes(search) ||
+
+                        skills.includes(search) ||
+
+                        wants.includes(search)
+
+                    );
+
+                };
+
+
+            /* ==================================
+               FILTERED COUNT
+            ================================== */
+
+            $scope.filteredCount =
+                function() {
+
+                    if (!$scope.allStudents) {
+
+                        return 0;
+
+                    }
+
+
+                    var count = 0;
+
+
+                    angular.forEach(
+                        $scope.allStudents,
+                        function(student) {
+
+                            var sourceMatch =
+                                !$scope.sourceFilter ||
+                                student.source ===
+                                $scope.sourceFilter;
+
+
+                            if (
+                                sourceMatch &&
+                                $scope.searchStudent(
+                                    student
+                                )
+                            ) {
+
+                                count++;
+
+                            }
+
+                        }
+                    );
+
+
+                    return count;
+
+                };
+
+
+            /* ==================================
+               SEND REQUEST
+            ================================== */
+
+            $scope.sendRequest =
+                function(student) {
+
+                    var exists =
+                        $scope.requests.some(
+                            function(request) {
+
+                                return (
+                                    request.student.id ===
+                                    student.id &&
+                                    request.status !==
+                                    "completed"
+                                );
+
+                            }
+                        );
+
+
+                    if (exists) {
+
+                        $scope.showNotification(
+                            "Request already exists."
+                        );
+
+                        return;
+
+                    }
+
+
+                    $scope.requests.push({
+
+                        id: Date.now(),
+
+                        student: student,
+
+                        status: "pending"
+
+                    });
+
+
+                    saveRequests();
+
+
+                    $scope.showNotification(
+                        "Request sent to " +
+                        student.name
+                    );
+
+                };
+
+
+            /* ==================================
+               ACCEPT REQUEST
+            ================================== */
+
+            $scope.acceptRequest =
+                function(request) {
+
+                    request.status =
+                        "accepted";
+
+
+                    saveRequests();
+
+
+                    $scope.showNotification(
+                        "SkillSwap request accepted!"
+                    );
+
+                };
+
+
+            /* ==================================
+               REJECT REQUEST
+            ================================== */
+
+            $scope.rejectRequest =
+                function(request) {
+
+                    request.status =
+                        "rejected";
+
+
+                    saveRequests();
+
+
+                    $scope.showNotification(
+                        "Request rejected."
+                    );
+
+                };
+
+
+            /* ==================================
+               COMPLETE SESSION
+            ================================== */
+
+            $scope.completeRequest =
+                function(request) {
+
+                    request.status =
+                        "completed";
+
+
+                    request.student.points += 20;
+
+
+                    $scope.completedSessions++;
+
+
+                    /* Update local student's points */
+
+                    if (
+                        request.student.source ===
+                        "Campus"
+                    ) {
+
+                        var local =
+                            $scope.localStudents.find(
+                                function(student) {
+
+                                    return (
+                                        student.id ===
+                                        request.student.id
+                                    );
+
+                                }
+                            );
+
+
+                        if (local) {
+
+                            local.points =
+                                request.student.points;
+
+                            saveLocalStudents();
+
+                        }
+
+                    }
+
+
+                    combineStudents();
+
+                    saveRequests();
+
+
+                    $scope.showNotification(
+                        "Session completed! +20 points"
+                    );
+
+                };
+
+
+            /* ==================================
+               REMOVE REQUEST
+            ================================== */
+
+            $scope.removeRequest =
+                function(index) {
+
+                    $scope.requests.splice(
+                        index,
+                        1
+                    );
+
+
+                    saveRequests();
+
+
+                    $scope.showNotification(
+                        "Request removed."
+                    );
+
+                };
+
+
+            /* ==================================
+               INITIALIZE APPLICATION
+            ================================== */
+
+            loadLocalStudents();
+
+            loadRequests();
+
+            combineStudents();
+
+            loadApiStudents();
+
+
+        }
+    );
+
+</script>
+
+</body>
+</html>
